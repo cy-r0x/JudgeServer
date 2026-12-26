@@ -23,6 +23,7 @@ func (h *Handler) UpdateSubmission(w http.ResponseWriter, r *http.Request) {
 	validStatuses := map[string]bool{
 		"ACCEPTED":              true,
 		"WRONG_ANSWER":          true,
+		"PRESENTATION_ERROR":    true,
 		"TIME_LIMIT_EXCEEDED":   true,
 		"RUNTIME_ERROR":         true,
 		"MEMORY_LIMIT_EXCEEDED": true,

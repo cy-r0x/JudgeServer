@@ -135,7 +135,7 @@ func (h *Handler) calculatePenalty(tx *gorm.DB, contestID string, submission *mo
 	err := tx.Model(&models.Submission{}).
 		Where("contest_id = ? AND user_id = ? AND problem_id = ? AND created_at < ? AND status IN ?",
 			contestID, submission.UserID, submission.ProblemID, submission.CreatedAt,
-			[]string{"WRONG_ANSWER", "TIME_LIMIT_EXCEEDED", "RUNTIME_ERROR", "MEMORY_LIMIT_EXCEEDED"}).
+			[]string{"WRONG_ANSWER", "PRESENTATION_ERROR", "TIME_LIMIT_EXCEEDED", "RUNTIME_ERROR", "MEMORY_LIMIT_EXCEEDED"}).
 		Count(&wrongCount).Error
 	if err != nil {
 		return 0, err

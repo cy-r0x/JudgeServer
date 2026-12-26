@@ -32,6 +32,20 @@ type Problem struct {
 	CreatedAt          time.Time           `json:"createdAt" gorm:"column:created_at"`
 	UpdatedAt          time.Time           `json:"updatedAt" gorm:"column:updated_at"`
 	LastSubmission     *LastSubmissionData `json:"lastSubmission,omitempty" gorm:"-"`
+	TestCases          []Testcase          `json:"testCases" gorm:"-"`
+}
+
+type UpdateProblemPayload struct {
+	Id                 string  `json:"id"`
+	Title              string  `json:"title"`
+	Statement          string  `json:"statement"`
+	InputStatement     string  `json:"inputStatement"`
+	OutputStatement    string  `json:"outputStatement"`
+	TimeLimit          float64 `json:"timeLimit"`
+	MemoryLimit        float64 `json:"memoryLimit"`
+	CheckerType        string  `json:"checkerType"`
+	CheckerStrictSpace bool    `json:"checkerStrictSpace"`
+	CheckerPrecision   *string `json:"checkerPrecision"`
 }
 
 type LastSubmissionData struct {

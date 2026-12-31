@@ -7,6 +7,6 @@ import (
 )
 
 func (h *Handler) RegisterRoutes(mux *http.ServeMux, manager *middlewares.Manager, middlewares *middlewares.Middlewares) {
-	mux.Handle("POST /register_node", manager.With(h.registerNode))
+	mux.Handle("POST /register_node", manager.With(h.registerNode, middlewares.AuthEngineNode))
 	mux.Handle("GET /get_nodes", manager.With(h.getNodes))
 }

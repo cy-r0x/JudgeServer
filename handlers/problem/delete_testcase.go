@@ -16,6 +16,10 @@ func (h *Handler) DeleteTestcase(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if !h.canEditTestcase(w, r, testcaseId) {
+		return
+	}
+
 	result := h.db.Delete(&models.Testcase{}, "id = ?", testcaseId)
 	if result.Error != nil {
 		slog.Error("Error deleting testcase", "error", result.Error)

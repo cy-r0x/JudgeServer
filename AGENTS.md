@@ -241,6 +241,7 @@ Submissions are pushed to a RabbitMQ queue for asynchronous judging by remote ex
 - Execution engines authenticate via HMAC-SHA256.
 - The engine signs a JSON payload containing `submission_id`, `verdict`, `execution_time`, `execution_memory`, and `timestamp`.
 - The `AuthEngine` middleware verifies the HMAC against `ENGINE_KEY` and rejects requests older than 5 minutes.
+- `POST /register_node` is signed too, by `AuthEngineNode`: HMAC-SHA256 with `ENGINE_KEY` over `register_node\n<timestamp>\n<body>`, with the timestamp in `X-Engine-Timestamp` and the signature in `Authorization: Bearer <signature>`.
 - Valid statuses from engines: `ACCEPTED`, `WRONG_ANSWER`, `TIME_LIMIT_EXCEEDED`, `RUNTIME_ERROR`, `MEMORY_LIMIT_EXCEEDED`, `COMPILATION_ERROR`.
 
 ---

@@ -23,6 +23,10 @@ func (h *Handler) AddTestCase(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if !h.canEditProblem(w, r, testcase.ProblemId) {
+		return
+	}
+
 	newTestcase := models.Testcase{
 		ProblemID:      testcase.ProblemId,
 		Input:          testcase.Input,

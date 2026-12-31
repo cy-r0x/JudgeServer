@@ -44,6 +44,10 @@ func (h *Handler) UpdateTestcase(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if !h.canEditTestcase(w, r, testcaseId) {
+		return
+	}
+
 	result := h.db.Model(&models.Testcase{}).Where("id = ?", testcaseId).Updates(updates)
 	if result.Error != nil {
 		slog.Error("Error updating testcase", "error", result.Error)
